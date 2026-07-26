@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبارك يا علي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night: #0e2b27;
+    --night-deep: #081b18;
+    --gold: #d9b46a;
+    --gold-soft: #eecf94;
+    --mint: #8fd9c0;
+    --cream: #fbf6ea;
+  }
+
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at 50% -10%, #163e38 0%, var(--night) 45%, var(--night-deep) 100%);
+    color: var(--cream);
+    font-family:'Tajawal', sans-serif;
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+
+  h1,h2,.display{ font-family:'Aref Ruqaa', serif; }
+
+  /* ---------- confetti ---------- */
+  #confetti{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:2;
+    overflow:hidden;
+  }
+  .bit{
+    position:absolute;
+    top:-5vh;
+    opacity:.9;
+    animation: fall linear infinite;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,.3));
+  }
+  .bit.square{ width:10px; height:10px; border-radius:2px; }
+  .bit.dot{ width:8px; height:8px; border-radius:50%; }
+  .bit.star{ width:12px; height:12px; }
+  @keyframes fall{
+    0%{ transform: translateY(0) translateX(0) rotate(0deg); opacity:.95;}
+    100%{ transform: translateY(112vh) translateX(var(--drift,40px)) rotate(360deg); opacity:0;}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100svh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding: 8vh 6vw 6vh;
+    z-index:3;
+  }
+
+  .wreath-wrap{
+    width: min(50vw, 260px);
+    height: min(50vw, 260px);
+    margin-bottom: 1.6rem;
+    filter: drop-shadow(0 18px 30px rgba(0,0,0,.45));
+    animation: pulse 5s ease-in-out infinite;
+    transform-origin: 50% 50%;
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  @keyframes pulse{
+    0%,100%{ transform: scale(1); }
+    50%{ transform: scale(1.035); }
+  }
+  .wreath-wrap .center-star{
+    position:absolute;
+    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    color: var(--gold-soft);
+    text-shadow: 0 0 26px rgba(217,180,106,.6);
+  }
+
+  .eyebrow{
+    letter-spacing:.35em;
+    font-size:.7rem;
+    color: var(--mint);
+    margin: 0 0 1rem;
+    font-weight:500;
+  }
+
+  .hero h1{
+    font-size: clamp(3.2rem, 13vw, 7rem);
+    margin:0;
+    line-height:1;
+    color: var(--cream);
+    text-shadow: 0 0 40px rgba(217,180,106,.4);
+  }
+
+  .hero .tagline{
+    margin-top: 1.4rem;
+    max-width: 36ch;
+    font-weight:300;
+    font-size: clamp(1rem, 2.6vw, 1.25rem);
+    color: var(--gold-soft);
+    line-height:1.9;
+  }
+
+  .scroll-cue{
+    margin-top: 3.5rem;
+    font-size: .8rem;
+    color: var(--mint);
+    opacity:.85;
+    animation: bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform: translateY(0); }
+    50%{ transform: translateY(8px); }
+  }
+
+  /* ---------- divider ---------- */
+  .divider{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap: 1rem;
+    margin: 0 auto 3rem;
+    color: var(--gold);
+    max-width: 420px;
+    padding: 0 1rem;
+    font-size: 1.2rem;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ---------- sections ---------- */
+  section{
+    position:relative;
+    z-index:3;
+    padding: 4vh 6vw 8vh;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .section-title{
+    text-align:center;
+    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    color: var(--cream);
+    margin-bottom: .5rem;
+  }
+  .section-sub{
+    text-align:center;
+    color: var(--mint);
+    font-weight:300;
+    margin-bottom: 3rem;
+    font-size: .95rem;
+  }
+
+  .cards{
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px,1fr));
+    gap: 1.2rem;
+  }
+
+  .card{
+    background: linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border: 1px solid rgba(217,180,106,.28);
+    border-radius: 18px;
+    padding: 1.8rem 1.5rem;
+    text-align:center;
+    backdrop-filter: blur(6px);
+    transition: transform .35s ease, border-color .35s ease, background .35s ease;
+  }
+  .card:hover{
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    background: linear-gradient(160deg, rgba(217,180,106,.14), rgba(255,255,255,.02));
+  }
+  .card .mark{
+    color: var(--mint);
+    font-size: 1.4rem;
+    display:block;
+    margin-bottom: .8rem;
+  }
+  .card p{
+    margin:0;
+    line-height:1.9;
+    font-size: 1.05rem;
+    color: var(--cream);
+  }
+
+  /* ---------- achievement banner ---------- */
+  .banner{
+    text-align:center;
+    margin: 0 auto 3rem;
+    padding: 1.6rem 1.4rem;
+    border: 1px solid rgba(143,217,192,.35);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(143,217,192,.08), rgba(255,255,255,.02));
+  }
+  .banner .big{
+    font-family:'Aref Ruqaa', serif;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    color: var(--gold-soft);
+    margin:0 0 .4rem;
+  }
+  .banner p{
+    margin:0;
+    color: var(--mint);
+    font-weight:300;
+    font-size: .95rem;
+  }
+
+  /* ---------- finale ---------- */
+  .finale{
+    text-align:center;
+    padding: 10vh 6vw 14vh;
+  }
+  .finale p.pre{
+    color: var(--mint);
+    font-weight:300;
+    margin-bottom: 2rem;
+  }
+
+  .btn{
+    appearance:none;
+    border:none;
+    cursor:pointer;
+    background: linear-gradient(135deg, var(--gold), #a9803e);
+    color: var(--night-deep);
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size: 1.4rem;
+    padding: .9rem 2.6rem;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(217,180,106,.35);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .btn:hover{ transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 40px rgba(217,180,106,.5); }
+  .btn:active{ transform: translateY(0) scale(.98); }
+  .btn:focus-visible{ outline:3px solid var(--mint); outline-offset:4px; }
+
+  .reveal{
+    margin-top: 2.6rem;
+    font-size: clamp(1.6rem, 5vw, 2.4rem);
+    color: var(--cream);
+    opacity:0;
+    transform: translateY(14px) scale(.96);
+    transition: opacity .8s ease, transform .8s ease;
+    text-shadow: 0 0 30px rgba(217,180,106,.5);
+  }
+  .reveal.show{
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+
+  .burst{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:5;
+  }
+  .piece{
+    position:absolute;
+    font-size: 1.3rem;
+    animation: rise 2.2s ease-out forwards;
+    opacity:0;
+  }
+  @keyframes rise{
+    0%{ opacity:0; transform: translateY(0) scale(.6); }
+    15%{ opacity:1; }
+    100%{ opacity:0; transform: translateY(-45vh) scale(1.1); }
+  }
+
+  footer{
+    text-align:center;
+    padding: 3rem 1rem 4rem;
+    color: rgba(251,246,234,.4);
+    font-size: .8rem;
+    font-weight:300;
+    position:relative;
+    z-index:3;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: .001ms !important; animation-iteration-count: 1 !important; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<div id="confetti"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wreath-wrap">
+    <svg viewBox="0 0 200 200" width="100%" height="100%">
+      <defs>
+        <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#eecf94"/>
+          <stop offset="100%" stop-color="#b3893f"/>
+        </linearGradient>
+      </defs>
+      <!-- left branch -->
+      <g fill="url(#leafGrad)" stroke="#7a5c22" stroke-width="0.4">
+        <ellipse cx="50" cy="60" rx="10" ry="5" transform="rotate(30 50 60)"/>
+        <ellipse cx="42" cy="76" rx="10" ry="5" transform="rotate(45 42 76)"/>
+        <ellipse cx="37" cy="94" rx="10" ry="5" transform="rotate(62 37 94)"/>
+        <ellipse cx="36" cy="113" rx="10" ry="5" transform="rotate(80 36 113)"/>
+        <ellipse cx="40" cy="132" rx="10" ry="5" transform="rotate(100 40 132)"/>
+        <ellipse cx="49" cy="149" rx="10" ry="5" transform="rotate(120 49 149)"/>
+        <ellipse cx="62" cy="163" rx="10" ry="5" transform="rotate(140 62 163)"/>
+        <ellipse cx="78" cy="172" rx="10" ry="5" transform="rotate(158 78 172)"/>
+      </g>
+      <!-- right branch -->
+      <g fill="url(#leafGrad)" stroke="#7a5c22" stroke-width="0.4">
+        <ellipse cx="150" cy="60" rx="10" ry="5" transform="rotate(-30 150 60)"/>
+        <ellipse cx="158" cy="76" rx="10" ry="5" transform="rotate(-45 158 76)"/>
+        <ellipse cx="163" cy="94" rx="10" ry="5" transform="rotate(-62 163 94)"/>
+        <ellipse cx="164" cy="113" rx="10" ry="5" transform="rotate(-80 164 113)"/>
+        <ellipse cx="160" cy="132" rx="10" ry="5" transform="rotate(-100 160 132)"/>
+        <ellipse cx="151" cy="149" rx="10" ry="5" transform="rotate(-120 151 149)"/>
+        <ellipse cx="138" cy="163" rx="10" ry="5" transform="rotate(-140 138 163)"/>
+        <ellipse cx="122" cy="172" rx="10" ry="5" transform="rotate(-158 122 172)"/>
+      </g>
+      <!-- small stars scattered -->
+      <g fill="#eecf94" opacity="0.9">
+        <circle cx="26" cy="50" r="2"/>
+        <circle cx="174" cy="50" r="2"/>
+        <circle cx="100" cy="20" r="2.4"/>
+      </g>
+    </svg>
+    <span class="center-star">★</span>
+  </div>
+
+  <p class="eyebrow">لبطل استحق هذه اللحظة</p>
+  <h1>علي</h1>
+  <p class="tagline">مبارك يا علي، هذا النجاح صنعته بجهدك وصبرك، وهذه الصفحة أقل ما يمكن أن يليق باللحظة</p>
+
+  <div class="scroll-cue">↓ استمتعي باللحظة ↓</div>
+</div>
+
+<!-- CONGRATS WORDS -->
+<section>
+  <div class="divider">✦</div>
+  <h2 class="section-title">مبارك</h2>
+  <p class="section-sub">كلمات لك، احتفاءً بكل خطوة أوصلتك إلى هنا</p>
+
+  <div class="cards">
+    <div class="card"><span class="mark">۞</span><p>نجاحك لم يأتِ صدفة، بل نتيجة إصرار كنت وحدك من يراه أحيانًا.</p></div>
+    <div class="card"><span class="mark">۞</span><p>كل ليلة سهرت فيها، وكل مرة شككت بنفسك فيها، أوصلتك إلى هنا.</p></div>
+    <div class="card"><span class="mark">۞</span><p>أفتخر بك وبكل التفاصيل الصغيرة التي لم يرها أحد غيرك.</p></div>
+    <div class="card"><span class="mark">۞</span><p>استحققت هذه اللحظة بكل معنى الكلمة، فاحتفل بها بلا تردد.</p></div>
+    <div class="card"><span class="mark">۞</span><p>صداقتك نفسها هدية، ونجاحك اليوم يجعلني أكثر امتنانًا لوجودك.</p></div>
+    <div class="card"><span class="mark">۞</span><p>هذا مجرد بداية، وأنا واثق أن ما بعده أجمل.</p></div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENT BANNER -->
+<section>
+  <div class="banner">
+    <p class="big">★ إنجاز يُحتفى به ★</p>
+    <p>لكل تعب سبق هذه اللحظة، شكرًا لأنك لم تستسلم</p>
+  </div>
+</section>
+
+<!-- ENCOURAGEMENT -->
+<section>
+  <div class="divider">✦</div>
+  <h2 class="section-title">ولطريقك القادم</h2>
+  <p class="section-sub">كلمات لتحملها معك في كل محطة جديدة</p>
+
+  <div class="cards">
+    <div class="card"><span class="mark">☆</span><p>ثق بنفسك كما وثقت بها يوم بدأت، فقد أثبتّ أنها تستحق.</p></div>
+    <div class="card"><span class="mark">☆</span><p>لا تقارن بدايتك الجديدة بنهاية أحد آخر.</p></div>
+    <div class="card"><span class="mark">☆</span><p>خذ وقتك للاحتفال قبل أن تفكر بالخطوة التالية.</p></div>
+    <div class="card"><span class="mark">☆</span><p>مهما كان الطريق القادم، أنا هنا أشجعك في كل خطوة.</p></div>
+  </div>
+</section>
+
+<!-- FINALE -->
+<section class="finale">
+  <div class="divider">✦</div>
+  <p class="pre">وأخيرًا... اضغط هنا لاحتفال صغير يليق بك</p>
+  <button class="btn" id="revealBtn">مبارك 🎉</button>
+  <div class="reveal" id="revealText">مبارك يا علي، أنت فخر لكل من يعرفك</div>
+</section>
+
+<footer>صُنعت هذه الصفحة بكل تقدير، احتفالًا بك يا علي ✦</footer>
+
+<div class="burst" id="burst"></div>
+
+<script>
+  // confetti
+  const confettiContainer = document.getElementById('confetti');
+  const colors = ['#d9b46a','#8fd9c0','#eecf94','#fbf6ea'];
+  const count = window.innerWidth < 600 ? 16 : 28;
+  for(let i=0;i<count;i++){
+    const p = document.createElement('div');
+    const kind = ['square','dot','star'][Math.floor(Math.random()*3)];
+    p.className = 'bit ' + kind;
+    if(kind === 'star'){
+      p.textContent = '★';
+      p.style.color = colors[Math.floor(Math.random()*colors.length)];
+      p.style.fontSize = (10 + Math.random()*8) + 'px';
+    } else {
+      p.style.background = colors[Math.floor(Math.random()*colors.length)];
+    }
+    p.style.left = Math.random()*100 + 'vw';
+    p.style.animationDuration = (8 + Math.random()*9) + 's';
+    p.style.animationDelay = (Math.random()*10) + 's';
+    p.style.setProperty('--drift', (Math.random()*120-60) + 'px');
+    confettiContainer.appendChild(p);
+  }
+
+  // finale reveal + burst
+  const btn = document.getElementById('revealBtn');
+  const reveal = document.getElementById('revealText');
+  const burstLayer = document.getElementById('burst');
+  let opened = false;
+
+  btn.addEventListener('click', () => {
+    reveal.classList.add('show');
+    if(opened) return;
+    opened = true;
+    const symbols = ['🎉','⭐','✨'];
+    for(let i=0;i<26;i++){
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'piece';
+        h.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+        h.style.left = (10 + Math.random()*80) + 'vw';
+        h.style.bottom = '10vh';
+        h.style.fontSize = (16 + Math.random()*18) + 'px';
+        burstLayer.appendChild(h);
+        setTimeout(()=> h.remove(), 2300);
+      }, i*65);
+    }
+  });
+</script>
+
+</body>
+</html>
